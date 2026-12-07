@@ -1,6 +1,13 @@
 // assets/js/projects.js
 export const projects = [
     {
+        name: "JediStudy", width: 48, height: 48, loading: "lazy",
+        url: "https://jedistudy.com.br/",
+        imgSrc: "./img/logos/jedistudy.png",
+        alt: "Logo of JediStudy",
+        description: "An AI study planner for public exams: upload the exam notice (edital) PDF and the AI extracts the syllabus, cross-references it with questions the exam board has already asked, and builds a study path starting with what is asked most."
+    },
+    {
         name: "Morpheus", width: 48, height: 48, loading: "lazy",
         url: "https://morpheusproject.xyz/",
         imgSrc: "https://morpheusproject.xyz/logo.png",
@@ -22,11 +29,11 @@ export const projects = [
         description: "An AI-powered app to evaluate your meals throughout the day. Using Tailwind, NodeJS, Google Gemini and Coolify."
     },
     {
-        name: "ChefIA", width: 48, height: 48, loading: "lazy",
-        url: "https://chefia.mnunes.xyz/",
-        imgSrc: "https://chefia.mnunes.xyz/chef-ia-logo-sm.png",
-        alt: "Logo of ChefIA",
-        description: "A Recipe Generator Application made with AI to suggest recipes based on available ingredients. Using Tailwind, NodeJS, Google Gemini and Coolify."
+        name: "Time de Ministros", width: 48, height: 48, loading: "lazy",
+        url: "https://timeministros.mnunes.xyz/",
+        imgSrc: "https://timeministros.mnunes.xyz/icon/192",
+        alt: "Logo of Time de Ministros",
+        description: "A web app to build your own cabinet for Lula's government: pick a political figure for each ministry, share your team with a link and see the ranking of the most chosen names."
     },
     {
         name: "My Next", width: 48, height: 48, loading: "lazy",
