@@ -160,7 +160,7 @@ export const skills = [
     },
     {
         name: "React", width: 80, height: 80, loading: "lazy",
-        image: "./assets/img/logos/reactjs.svg",
+        image: "./assets/img/logos/react.svg",
         color: "bg-cyan-500",
         brandColor: "#61DAFB",
         category: "Frontend"
