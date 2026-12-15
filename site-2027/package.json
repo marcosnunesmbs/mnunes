@@ -1,0 +1,21 @@
+{
+    "name": "site-2027",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --minify && esbuild assets/css/style.css --bundle --minify --loader:.woff2=dataurl --loader:.svg=dataurl --outfile=assets/css/style.min.css",
+        "build:js": "esbuild bundle=assets/js/main.js showcase=assets/js/showcase.js --bundle --minify --outdir=assets/js --entry-names=[name].min",
+        "build": "npm run build:css && npm run build:js",
+        "watch:css": "node watch.cjs --css",
+        "watch:js": "npm run build:js -- --watch",
+        "dev": "node watch.cjs"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.1.18",
+        "esbuild": "^0.27.2",
+        "tailwindcss": "^4.1.18"
+    },
+    "dependencies": {
+        "three": "^0.187.0"
+    }
+}

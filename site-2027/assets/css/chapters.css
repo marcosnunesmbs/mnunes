@@ -1,0 +1,423 @@
+/* Flow layout for reduced motion, small windows and printing. */
+#about, #contact, .studies {
+    min-height: 84svh;
+    display: grid;
+    align-content: center;
+}
+#about .container-x, #contact .container-x { width: 100%; }
+.profile-detail { padding-inline-start: 1.5rem; }
+.profile-detail dt, .chapter-title, .project-tag, .cert-issuer, .chapter-next, .step-count {
+    font: 500 .78rem/1.5 Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+}
+.profile-detail dt, .project-tag, .cert-issuer { color: var(--accent); }
+.studies { padding-block: 12svh; }
+.academic { display: grid; grid-template-columns: 1fr 1.28fr; gap: 6vw; }
+.academic h3 {
+    font-size: clamp(28px, 3vw, 48px);
+    font-weight: 600;
+    letter-spacing: -.05em;
+    line-height: 1.1;
+    color: var(--fg);
+    margin-bottom: 2rem;
+}
+#publications-container { font-size: .94rem; }
+#credentials, #skills, #projects { scroll-margin-top: -5rem; }
+.frame {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+    padding: 120px max(6vw, (100vw - 1440px) / 2) 8vh;
+}
+.chapter-title {
+    color: var(--fg);
+    display: flex;
+    gap: 1.1em;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+.chapter-title::before {
+    content: "";
+    width: 38px;
+    height: 2px;
+    background: var(--accent);
+}
+.chapter-wave, .steps, .step-count, .chapter-next { display: none; }
+.project-card, .cert-item, .skill-group {
+    display: flex;
+    align-items: center;
+    gap: 5%;
+    padding-block: 3rem;
+}
+.project-card:nth-child(odd) { flex-direction: row-reverse; }
+.illustration, .medal {
+    position: relative;
+    flex-shrink: 0;
+    width: 48%;
+    aspect-ratio: 1.6;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+}
+.illustration > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 25px 27px #0003);
+}
+.illustration canvas { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+    .illustration.rendered canvas { visibility: inherit; }
+    .illustration.rendered img { visibility: hidden; }
+}
+.project-copy, .cert-copy { min-width: 0; position: relative; }
+.project-heading > div { display: contents; }
+.project-heading {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.3rem .9rem;
+}
+.project-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+.project-name, .cert-name, .skill-copy h3 {
+    color: var(--fg);
+    letter-spacing: -.062em;
+    font-weight: 570;
+    font-size: clamp(40px, 5.2vw, 90px);
+    line-height: 1.04;
+    text-wrap: balance;
+}
+.project-name { grid-column: 1 / -1; }
+.featured .project-name { font-size: clamp(48px, 6.6vw, 122px); }
+.project-desc, .project-stack {
+    max-width: 32em;
+    font-size: clamp(16px, 1.32vw, 22px);
+    line-height: 1.6;
+    letter-spacing: -.012em;
+    margin-top: 1.45rem;
+}
+.project-stack { font-size: .89rem; color: var(--muted); margin-top: 1rem; }
+.project-desc a, .project-link:hover { color: var(--accent); }
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .8em;
+    color: var(--fg);
+    font-weight: 570;
+    margin-top: 2rem;
+    padding-block: .45em;
+    border-bottom: 1px solid var(--accent);
+}
+.project-link svg { color: var(--accent); }
+.cert-copy { display: flex; flex-direction: column-reverse; gap: 1rem; }
+.medal img {
+    width: min(51%, 36svh);
+    filter: drop-shadow(0 26px 26px #0004);
+    height: auto;
+}
+.cert-featured .medal img { width: min(57%, 42svh); }
+.skill-group .illustration { width: 30%; aspect-ratio: 1; }
+.skill-copy h3 { font-size: clamp(26px, 2.8vw, 50px); }
+.stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45em 1.3em;
+    margin-top: .9em;
+    color: var(--text);
+}
+.stack-list .chip {
+    font-size: clamp(14px, 1vw, 18px);
+    padding: 0;
+    font-weight: 440;
+    line-height: 1.45;
+}
+@media (max-width: 760px) {
+    .academic { grid-template-columns: 1fr; gap: 4rem; }
+    .profile-detail { padding-inline: 0; }
+    .project-card, .project-card:nth-child(odd), .cert-item, .skill-group {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+    .illustration, .medal { align-self: center; width: min(100%, 430px); }
+    .skill-group .illustration { width: min(56%, 240px); }
+    .project-heading { gap: .8rem; }
+    .project-name, .cert-name { font-size: clamp(34px, 8vw, 54px); }
+    .project-card.featured .project-name { font-size: clamp(42px, 10vw, 70px); }
+    .project-logo { width: 26px; height: 26px; }
+    .project-desc { font-size: 16px; }
+    .project-stack { font-size: .8rem; }
+    .project-link { margin-top: 1.1rem; }
+}
+
+/* Scroll chapters. Normal document scrolling supplies all progress values. */
+.pinned {
+    --stride: 63svh;
+    height: calc(100svh + var(--steps) * var(--stride));
+}
+#projects.pinned { --stride: 112svh; }
+#skills.pinned { --stride: 73svh; }
+.pinned .frame {
+    --gutter: max(7.5vw, (100vw - 1540px) / 2);
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    padding: 0;
+    background: var(--bg);
+}
+.pinned .chapter-title, .pinned .step-count, .pinned .chapter-next {
+    position: absolute;
+    left: var(--gutter);
+    z-index: 4;
+    margin: 0;
+}
+.pinned .chapter-title { top: max(111px, 15svh); }
+.pinned .chapter-wave {
+    position: absolute;
+    display: block;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .8;
+    pointer-events: none;
+    z-index: -1;
+}
+.pinned .sequence { position: absolute; inset: 16% var(--gutter) 8%; }
+.pinned .steps {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    right: 2vw;
+    top: 52%;
+    transform: translateY(-50%);
+}
+.steps button {
+    cursor: pointer;
+    position: relative;
+    width: 48px;
+    height: clamp(36px, 5.4svh, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+.steps span {
+    position: absolute;
+    right: 100%;
+    white-space: nowrap;
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--fg);
+    padding: .55em 1em;
+    opacity: 0;
+    translate: 6px 0;
+    transition: opacity .2s, translate .3s;
+    pointer-events: none;
+}
+.steps button:focus-visible span { opacity: 1; translate: 0; }
+.steps i {
+    width: 14px;
+    height: 2px;
+    background: var(--muted);
+    opacity: .5;
+    transition: width .4s, background .3s;
+}
+@media (hover: hover) {
+    .steps button:hover span { opacity: 1; translate: 0; }
+    .steps button:hover i { width: 24px; opacity: 1; }
+}
+.steps button[aria-current="step"] i { width: 38px; opacity: 1; background: var(--accent); }
+.pinned .step-count, .pinned .chapter-next {
+    bottom: max(4svh, 24px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+}
+.pinned .chapter-next { left: auto; right: var(--gutter); }
+.pinned .chapter-next:hover { color: var(--accent); }
+.step-count strong { font-weight: 500; color: var(--fg); }
+.step-count i {
+    width: min(12vw, 200px);
+    height: 1px;
+    background: var(--line);
+}
+.step-count i::before {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+}
+.pinned .project-card, .pinned .cert-item {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    justify-content: space-between;
+    visibility: hidden;
+    opacity: var(--opacity);
+    gap: 0;
+}
+.pinned .selected { visibility: visible; }
+.pinned .selected .illustration, .pinned .selected .medal,
+.pinned .selected .project-heading, .pinned .selected .cert-copy, .pinned .selected .skill-copy {
+    animation: focus-step .52s cubic-bezier(.22,.75,.3,1) backwards;
+}
+@keyframes focus-step {
+    from { opacity: .25; scale: .86; filter: blur(6px); }
+}
+.pinned .project-copy, .pinned .cert-copy {
+    width: 47%;
+    translate: 0 calc(72px * var(--enter) - 48px * var(--exit));
+}
+.pinned .project-desc, .pinned .project-stack, .pinned .project-link {
+    opacity: var(--detail);
+    transform: translateY(calc(32px * (1 - var(--detail))));
+}
+.pinned .project-stack, .pinned .project-link {
+    opacity: var(--more);
+    transform: translateY(calc(30px * (1 - var(--more))));
+}
+.pinned .project-copy:focus-within > * { opacity: 1; transform: none; }
+.pinned .project-heading::after {
+    content: "↓   Scroll for details";
+    position: absolute;
+    top: calc(100% + 1rem);
+    font: 500 .8rem/1.5 Consolas, monospace;
+    letter-spacing: .04em;
+    color: var(--muted);
+    pointer-events: none;
+    opacity: clamp(0, 1 - var(--detail) * 4, 1);
+}
+.pinned .project-copy:focus-within .project-heading::after { display: none; }
+.pinned .project-card:not(.has-link) .project-link,
+.pinned .project-card:not(.has-detail) .project-desc a { pointer-events: none; }
+.pinned .project-card .illustration, .pinned .medal {
+    width: 52%;
+    transform: perspective(1000px) translateZ(calc(-420px * var(--enter) + 130px * var(--exit)))
+        rotateY(calc(34deg * var(--enter) - 16deg * var(--exit)));
+}
+.pinned .illustration::before, .pinned .medal::before {
+    content: "";
+    position: absolute;
+    inset: -33%;
+    background: radial-gradient(ellipse closest-side, #ff662128, transparent);
+    pointer-events: none;
+    z-index: -1;
+}
+.pinned .medal img {
+    transform: perspective(950px) rotateY(calc(var(--detail) * 25deg - 15deg))
+        translateY(calc(var(--more) * -14px));
+}
+.pinned .project-card.featured .illustration { scale: 1.14; }
+.pinned .project-copy::before, .pinned .cert-copy::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background: radial-gradient(ellipse, var(--bg) 18%, transparent 71%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Each group joins the list. Its model takes the left half of the stage. */
+.pinned #skills-container {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    gap: clamp(12px, 2.3svh, 30px);
+}
+.pinned .skill-group {
+    display: contents;
+}
+.pinned .skill-group .illustration {
+    visibility: hidden;
+    width: min(43%, 60svh);
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    opacity: var(--opacity);
+    transform: translate(-50%, -50%) perspective(800px)
+        translateZ(calc(-450px * var(--enter) + 110px * var(--exit))) rotateZ(calc(var(--enter) * -17deg));
+}
+.pinned .skill-group.selected .illustration { visibility: visible; }
+.pinned .skill-copy {
+    width: 52%;
+    display: none;
+    position: relative;
+}
+.pinned .skill-copy::before {
+    content: "";
+    position: absolute;
+    inset: -60% -20%;
+    background: radial-gradient(ellipse, var(--bg) 12%, transparent 71%);
+    z-index: -1;
+    pointer-events: none;
+}
+.pinned .collected .skill-copy, .pinned .selected .skill-copy { display: block; }
+.pinned .skill-copy h3 { transition: color .35s, font-size .35s; }
+.pinned .collected h3 { color: var(--muted); font-size: clamp(18px, 2.6svh, 29px); }
+.pinned .selected h3 { font-size: clamp(35px, min(5vw, 7svh), 94px); }
+.pinned .stack-list { margin-top: .65rem; gap: .32em 1.2em; }
+.pinned .collected .stack-list { margin-top: .28rem; opacity: .78; }
+.pinned .collected .chip { font-size: clamp(12px, 1.5svh, 16px); }
+.pinned .selected .chip { animation: gather .52s cubic-bezier(.2,.7,.3,1) calc(var(--order) * 48ms) backwards; }
+@keyframes gather {
+    from { opacity: 0; transform: translate(20px, 18px) scale(.94); }
+}
+@media (max-height: 720px), (max-width: 1100px) {
+    .pinned .collected .stack-list { display: none; }
+}
+
+@media (max-width: 760px) {
+    .pinned .frame { --gutter: 6vw; }
+    .pinned .chapter-title { top: 85px; }
+    .pinned .sequence { inset: 113px 11vw 65px var(--gutter); }
+    .pinned .project-card, .pinned .cert-item {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2.5svh;
+    }
+    .pinned .project-card .illustration, .pinned .medal {
+        width: min(100%, 44svh);
+        align-self: center;
+    }
+    .pinned .project-copy, .pinned .cert-copy { width: 100%; }
+    .pinned .project-desc { margin-top: .8rem; font-size: clamp(14px, 1.96svh, 18px); line-height: 1.47; }
+    .pinned .project-stack { margin-top: .65rem; line-height: 1.45; }
+    .pinned .project-link { margin-top: .65rem; font-size: 15px; }
+    .pinned .steps { right: 2.7vw; }
+    .steps button { width: 8vw; height: 44px; }
+    .steps i { width: 9px; }
+    .steps button[aria-current="step"] i { width: 21px; }
+    .pinned .step-count, .pinned .chapter-next { font-size: 11px; bottom: 22px; }
+    .pinned .skill-group .illustration { width: min(22svh, 60%); top: 17%; left: 50%; }
+    .pinned #skills-container { padding-top: 25svh; gap: 1.6svh; }
+    .pinned .skill-copy { width: 100%; }
+    .pinned .stack-list { gap: .4em 1em; }
+    .pinned .collected h3 { font-size: 17px; }
+    .pinned .selected h3 { font-size: 34px; }
+    .pinned .stack-list .chip { font-size: 13px; }
+    .pinned .chapter-wave { opacity: .64; }
+    .cert-featured .medal img, .medal img { width: min(65%, 30svh); }
+    .pinned .medal { margin-bottom: 4svh; }
+}
+@media (max-width: 760px) and (max-height: 730px) {
+    .pinned .project-card .illustration { width: 29svh; }
+    .pinned .project-card.featured .project-name { font-size: 36px; }
+    .pinned .project-name { font-size: 32px; }
+    .pinned .project-stack { font-size: 12px; }
+    .pinned .project-heading { gap: .5rem; }
+    .pinned .project-card { gap: 1.3svh; }
+}
