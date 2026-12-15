@@ -10,6 +10,8 @@ RUN npm run build
 FROM nginx:alpine
 WORKDIR /usr/share/nginx/html
 COPY --from=build /app/index.html ./
+COPY site-2027/robots.txt site-2027/sitemap.xml site-2027/manifest.json ./
+COPY site-2027/favicon.ico site-2027/apple-touch-icon.png ./
 COPY --from=build /app/img ./img
 COPY --from=build /app/assets/favicon.png /app/assets/LICENSE ./assets/
 COPY --from=build /app/assets/css/output.css /app/assets/css/style.min.css ./assets/css/

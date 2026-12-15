@@ -2,12 +2,14 @@
     "name": "site-2027",
     "version": "1.0.0",
     "private": true,
+    "type": "module",
     "scripts": {
+        "build:html": "node assets/js/render.js",
         "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --minify && esbuild assets/css/style.css --bundle --minify --loader:.woff2=dataurl --loader:.svg=dataurl --outfile=assets/css/style.min.css",
         "build:js": "esbuild bundle=assets/js/main.js showcase=assets/js/showcase.js --bundle --minify --outdir=assets/js --entry-names=[name].min",
-        "build": "npm run build:css && npm run build:js",
+        "build": "npm run build:html && npm run build:css && npm run build:js",
         "watch:css": "node watch.cjs --css",
-        "watch:js": "npm run build:js -- --watch",
+        "watch:js": "node watch.cjs --js",
         "dev": "node watch.cjs"
     },
     "devDependencies": {
